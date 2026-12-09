@@ -47,10 +47,10 @@ while (true) {
         result = x * y;            
             break;
             case "/":
-        result = y !==0?x/y : "Pomulka dilennya na 0";          
+        result = y !==0 ? x/y : "Помилка ділення на 0";
             break;
             case "%":
-        result = y !==0?x%y : "Pomulka dilennya na 0";            
+        result = y !==0 ? x%y : "Помилка ділення на 0";
             break;
         default:
             result = "Невідома операція";

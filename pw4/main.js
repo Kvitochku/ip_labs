@@ -1,6 +1,3 @@
-// Варіант 1 - Система управління курсами
-
-// Базовий конструктор: спільне для викладача і студента
 function Person(name) {
     this.name = name;
     this.courses = [];
@@ -32,7 +29,6 @@ function Course(title) {
     this.teacher = null;
     this.students = [];
 }
-
 Course.prototype.addStudent = function(student) {
     if (this.students.includes(student)) {
         console.log(`${student.name} вже записаний(-а) на курс "${this.title}"`);
@@ -42,22 +38,16 @@ Course.prototype.addStudent = function(student) {
     student.addCourse(this);
     console.log(`${student.name} записаний(-а) на курс "${this.title}"`);
 };
-
 Course.prototype.showInfo = function() {
     const teacher = this.teacher ? this.teacher.name : "не призначено";
     const students = this.students.map(s => s.name).join(", ") || "немає";
     console.log(`Курс "${this.title}" | викладач: ${teacher} | студенти: ${students}`);
 };
-
-// Викладач наслідує Person
 function Teacher(name) {
     Person.call(this, name);
 }
-
 Teacher.prototype = Object.create(Person.prototype);
 Teacher.prototype.constructor = Teacher;
-
-// Перевизначення: викладач ще й закріплюється за курсом
 Teacher.prototype.addCourse = function(course) {
     if (course.teacher && course.teacher !== this) {
         console.log(`Курс "${course.title}" вже веде ${course.teacher.name}`);
@@ -70,22 +60,15 @@ Teacher.prototype.addCourse = function(course) {
     }
     return added;
 };
-
-// Студент наслідує Person
 function Student(name) {
     Person.call(this, name);
 }
-
 Student.prototype = Object.create(Person.prototype);
 Student.prototype.constructor = Student;
-
-// Перевизначення: доповнюємо привітання
 Student.prototype.greet = function() {
     Person.prototype.greet.call(this);
     console.log(`Я студент(-ка), вивчаю курсів: ${this.courses.length}`);
 };
-
-// Тестові об'єкти
 const js = new Course("Програмування в Internet");
 const java = new Course("Об'єктно-орієнтоване програмування");
 const linux = new Course("Мережні ОС");

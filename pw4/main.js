@@ -23,7 +23,6 @@ Person.prototype.greet = function() {
     console.log(`Привіт, я ${this.name}`);
 };
 
-// Курс
 function Course(title) {
     this.title = title;
     this.teacher = null;

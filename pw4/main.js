@@ -72,7 +72,7 @@ const js = new Course("Програмування в Internet");
 const java = new Course("Об'єктно-орієнтоване програмування");
 const linux = new Course("Мережні ОС");
 
-const teacher1 = new Teacher("Ігор Тупичак");
+const teacher1 = new Teacher("Василь Васильович");
 const teacher2 = new Teacher("Олена Коваль");
 
 const student1 = new Student("Андрій");
